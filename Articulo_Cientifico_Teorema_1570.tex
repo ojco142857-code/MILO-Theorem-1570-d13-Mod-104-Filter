@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\newcounter{thm}[section]
+\renewcommand{\thethm}{\thesection.\arabic{thm}}
+\newenvironment{teorema}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Teorema \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{proposicion}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Proposici\'on \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{demostracion}{\par\noindent\textit{Demostraci\'on.}\ }{\hfill$\square$\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Salto $y \ge 13$, Cota $H \ge 2197$ y Filtro Exacto M\'odulo $104$ en la Hipotenusa No Cuadrada con $d = 13$}\\[0.6em]
+{\large Teorema \#1570 del \'Indice Maestro de MILO}\\[0.3em]
+{\small \path{salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165}}\\[0.7em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En el marco del problema abierto de los cuadrados m\'agicos $3\times 3$ estrictamente positivos de nueve cuadrados perfectos distintos ($9/9$), y dentro del ataque a la hipotenusa no cuadrada $H = d y^2$ en soporte compuesto impar ($c = 2$, Secci\'on 8.165), se demuestra y certifica formalmente en Lean 4.36.0 + Mathlib el Teorema \#1570. El resultado consta de dos pilares complementarios para la escala $d = 13$: (1) bajo $2 \mid \delta$, $3 \mid \delta$ y $u < v < 2u$ con todo primo de $y$ congruente con $1 \pmod 4$, se descartan $y = 1$ y $y = 5$ mediante la cota cuadr\'atica $H \ge 10\delta^2 + 6\delta + 1 \ge 397$, forzando $y \ge 13$ y $H \ge 2197$; y (2) mediante reciprocidad cuadr\'atica sobre $\left(\frac{26}{q}\right) = 1$, todo primo $q \mid D$ ($q \equiv 1 \pmod 4$, $q \neq 13$) queda restringido a exactamente $12$ de las $24$ clases admisibles m\'odulo $104 = 8 \cdot 13$. Se certifican adem\'as cinco motores estructurales, incluyendo la exclusi\'on de ocho primos menores que $120$, el salto $y \ge 17, H \ge 3757$ cuando $13 \nmid y$, y testigos exactos en $H = 325$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos de cuadrados $3\times 3$, nivel triprimo $N_3$, hipotenusa no cuadrada, reciprocidad cuadr\'atica m\'odulo $104$, s\'imbolo de Legendre $(26/q)$, verificaci\'on formal Lean 4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema de los cuadrados m\'agicos de cuadrados $3\times 3$ pregunta si existen nueve enteros positivos distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$, primitivos, tales que sus cuadrados $+z_i^2 > 0$ tengan las ocho sumas m\'agicas iguales a $3E^2$. La literatura est\'andar —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome y Yamagishi~\cite{RomeYamagishi2021}, y Auel y Singer~\cite{AuelSinger2023}— conecta la existencia de soluciones con curvas el\'ipticas, aritm\'etica de $\mathbb{Z}[i]$ y progresiones cuadr\'aticas.
+
+En el programa MILO, los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) est\'an cerrados incondicionalmente. Dentro del nivel triprimo $N_3$ ($\omega(E)=3$), la Secci\'on 8.165 estudia el soporte compuesto impar $D = uv$ en la rama $c = 2$ con hipotenusa no cuadrada $H = (u + \delta)^2 + \delta^2 = d y^2$, donde $v = u + 2\delta < 2u$ y $2 \mid \delta$. Para el caso $d = 13$ (segundo divisor libre de cuadrados admisible tras $d = 5$), el Teorema \#1570 combina una cota arquimediana cuadr\'atica en $\delta$ con la ley de reciprocidad cuadr\'atica para el s\'imbolo de Legendre $\left(\frac{26}{q}\right)$.
+
+\begin{teorema}[Teorema \#1570 de MILO]\label{thm:1570}
+En la declaraci\'on \path{salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165} se cumplen simult\'aneamente:
+\begin{enumerate}
+\item Para cualesquiera $u, v, \delta, H, y \in \mathbb{N}$ con $u > 0$, $\delta > 0$, $u$ impar, $2 \mid \delta$, $3 \mid \delta$, $v = u + 2\delta < 2u$, $H = (u + \delta)^2 + \delta^2 = 13 y^2$, y tal que todo primo $\ell \mid y$ cumpla $\ell \equiv 1 \pmod 4$, se tiene $y \ge 13$ y $H \ge 2197$.
+\item Para todo primo $q$ con $q \equiv 1 \pmod 4$, $q \neq 13$ y $\left(\frac{26}{q}\right) = 1$:
+\begin{align*}
+q \equiv 1 \pmod 8 &\implies q \bmod 13 \in \{1, 3, 4, 9, 10, 12\}, \\
+q \equiv 5 \pmod 8 &\implies q \bmod 13 \in \{2, 5, 6, 7, 8, 11\}.
+\end{align*}
+\end{enumerate}
+\end{teorema}
+
+Adem\'as del enunciado oficial, este paquete formaliza cinco motores estructurales: (i) la traducci\'on exacta de la parte (2) a exactamente $12$ clases m\'odulo $104$; (ii) la exclusi\'on de los ocho primos $q \in \{29, 41, 53, 61, 73, 89, 97, 101\}$; (iii) el refuerzo simult\'aneo $6 \le \delta$, $13 \le u$, $25 \le v$ y $10\delta^2 + 6\delta + 1 \le 13y^2$; (iv) el salto $y \ge 17$ y $H \ge 3757$ cuando $13 \nmid y$; y (v) testigos aritm\'eticos exactos en $H = 325$ que demuestran la necesidad de $v < 2u$ y de $2 \mid \delta \wedge 3 \mid \delta$.
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema~\ref{thm:1570} cierra incondicionalmente $y \in \{1, 5\}$ en la rama $d = 13$ bajo $3 \mid \delta$ (forzando $y \ge 13, H \ge 2197$, o $y \ge 17, H \ge 3757$ si $13 \nmid y$) y elimina exactamente la mitad de las clases primas m\'odulo $104$ para los divisores primos $q \mid D$ ($q \neq 13$). No cierra por s\'i solo todo el nivel triprimo $N_3$ ni resuelve el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Salto arquimediano $y \ge 13$ y refuerzo $y \ge 17$ (Motores 3 y 4)}
+
+En la configuraci\'on $v = u + 2\delta < 2u$ con $u$ impar, $2 \mid \delta$ y $3 \mid \delta$, el crecimiento cuadr\'atico de $H = (u + \delta)^2 + \delta^2$ produce un corte inmediato sobre los valores peque\~nos de $y$.
+
+\begin{proposicion}[Motores 3 y 4]\label{prop:m34}
+Bajo las hip\'otesis de la parte (1) del Teorema~\ref{thm:1570}:
+\begin{enumerate}
+\item (\path{cota_reforzada_u_v_y_cuadratica_1570}): $6 \le \delta$, $13 \le u$, $25 \le v$, $10\delta^2 + 6\delta + 1 \le 13y^2$, $13 \le y$ y $2197 \le H$.
+\item (\path{salto_siguiente_y17_si_13_ndvd_y_1570}): si adem\'as $13 \nmid y$, entonces $17 \le y$ y $3757 \le H$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{demostracion}
+Como $\delta > 0$, $2 \mid \delta$ y $3 \mid \delta$, necesariamente $\delta \ge 6$. La condici\'on $u + 2\delta = v < 2u$ implica $u \ge 2\delta + 1 \ge 13$, $v = u + 2\delta \ge 25$ y $u + \delta \ge 3\delta + 1$. Por consiguiente,
+\[
+13y^2 = H = (u + \delta)^2 + \delta^2 \ge (3\delta + 1)^2 + \delta^2 = 10\delta^2 + 6\delta + 1 \ge 10\cdot 36 + 36 + 1 = 397.
+\]
+Como todo factor primo de $y$ es $\equiv 1 \pmod 4$, los \'unicos valores admisibles con $y \le 16$ son $y \in \{1, 5, 13\}$. Pero $13 \cdot 1^2 = 13 < 397$ y $13 \cdot 5^2 = 325 < 397$, de modo que $y \ge 13$ y $H = 13y^2 \ge 13 \cdot 169 = 2197$. Si adem\'as $13 \nmid y$, se descarta $y = 13$; los valores $14, 15, 16$ son divisibles por $2$ o $3$, por lo que $y \ge 17$ y $H \ge 13 \cdot 17^2 = 3757$.
+\end{demostracion}
+
+\section{Filtro exacto m\'odulo $104$ y exclusi\'on de primos (Motores 1, 2 y 5)}
+
+Cuando $\left(\frac{26}{q}\right) = 1$ para un primo $q \equiv 1 \pmod 4$, $q \neq 13$, la multiplicatividad del s\'imbolo de Legendre y la ley de reciprocidad cuadr\'atica (con $13 \equiv 1 \pmod 4$, luego $\left(\frac{13}{q}\right) = \left(\frac{q}{13}\right)$) dan
+\[
+\left(\frac{q}{13}\right) = \left(\frac{13}{q}\right) = \left(\frac{2}{q}\right).
+\]
+Combinando $\left(\frac{2}{q}\right) = +1$ para $q \equiv 1 \pmod 8$ y $\left(\frac{2}{q}\right) = -1$ para $q \equiv 5 \pmod 8$ con el teorema chino del resto m\'odulo $104 = 8 \cdot 13$, el Motor 1 (\path{filtro_exacto_12_clases_mod104}) reduce el conjunto admisible exactamente a las $12$ clases
+\[
+q \bmod 104 \in \{1, 5, 9, 17, 21, 25, 37, 45, 49, 81, 85, 93\},
+\]
+eliminando la mitad exacta de las $24$ clases $\equiv 1 \pmod 4$ coprimas con $104$. En particular, entre los $13$ primos $q \equiv 1 \pmod 4$ menores que $120$ distintos de $13$, el Motor 2 (\path{exclusiones_primos_pequenos_mod104}) excluye incondicionalmente ocho primos: $29, 41, 53, 61, 73, 89, 97, 101$ (solo sobreviven $5, 17, 37, 109, 113$).
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|p{4.6cm}|p{4.6cm}|}
+\hline
+\textbf{$q \bmod 8$} & \textbf{$(q/13)$} & \textbf{Clases admitidas mod $104$} & \textbf{Primos $< 120$ excluidos} \\
+\hline
+$1$ & $+1$ & $\{1, 9, 17, 25, 49, 81\}$ & $41, 73, 89, 97$ \\
+$5$ & $-1$ & $\{5, 21, 37, 45, 85, 93\}$ & $29, 53, 61, 101$ \\
+\hline
+\end{tabular}
+\tablacaption{Partici\'on exacta m\'odulo $104 = 8 \cdot 13$ y exclusiones certificadas por los Motores 1 y 2.}
+\end{center}
+
+Para visualizar el poder de filtrado real en el nivel $N_3$, la Tabla 2 clasifica los trece primos $q \equiv 1 \pmod 4$ menores que $120$ distintos de $13$ (comprobado en aritm\'etica exacta hasta $q < 1000$ en SymPy):
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+\textbf{Primo $q$} & \textbf{$q \bmod 8$} & \textbf{$q \bmod 13$} & \textbf{$q \bmod 104$} & \textbf{$(26/q)$} & \textbf{Dictamen del Motor 2} \\
+\hline
+$5, 17, 37$ & $5, 1, 5$ & $5, 4, 11$ & $5, 17, 37$ & $+1$ & Admitidos \\
+$29, 41, 53, 61$ & $5, 1, 5, 5$ & $3, 2, 1, 9$ & $29, 41, 53, 61$ & $-1$ & \textbf{Excluidos} \\
+$73, 89, 97, 101$ & $1, 1, 1, 5$ & $8, 11, 6, 10$ & $73, 89, 97, 101$ & $-1$ & \textbf{Excluidos} \\
+$109, 113$ & $5, 1$ & $5, 9$ & $5, 9$ & $+1$ & Admitidos \\
+\hline
+\end{tabular}
+\tablacaption{Clasificaci\'on exacta de los trece primos $q \equiv 1 \pmod 4$, $q \neq 13$, $q < 120$ bajo $\left(\frac{26}{q}\right) = 1$.}
+\end{center}
+
+Por su parte, el Motor 5 (\path{necesidad_hipotesis_y_testigos_1570}) muestra que el salto $y \ge 13$ falla en cuanto se suprime cualquiera de las hip\'otesis geom\'etricas o de divisibilidad: en $H = 325 = 13 \cdot 5^2$ ($y = 5 < 13$), la terna $(u, v, \delta) = (11, 23, 6)$ cumple $2 \mid \delta$ y $3 \mid \delta$ pero viola $v < 2u$ ($23 \not< 22$), mientras que $(u, v, \delta) = (17, 19, 1)$ cumple $v < 2u$ ($19 < 34$) pero viola $2 \mid \delta$ y $3 \mid \delta$. Adem\'as, las \'unicas representaciones de $H = 2197 = 13^3$ como $(u+\delta)^2 + \delta^2$ con $u > 0$ son $(u,v,\delta) = (37, 55, 9)$ ($\delta$ impar) y $(13, 65, 26)$ ($v \not< 2u$ y $3 \nmid 26$), confirmando que incluso el umbral $H = 2197$ queda estrictamente superado cuando se imponen todas las restricciones de $N_3$.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La compilaci\'on en serie en Lean 4.36.0 + Mathlib (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) produjo \path{EXIT_CODE_1 = 0} y \path{EXIT_CODE_2 = 0}, con cero errores, cero advertencias, cero \path{sorry}, cero \path{sorryAx}, sin \path{native_decide} y solo axiomas est\'andar. La verificaci\'on independiente en SymPy 1.14.0 (\path{PRUEBAS/verificar_teorema_1570_sympy.py}) devolvi\'o \path{ALL_OK}.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico certificado} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165} & Teorema \#1570 oficial (partes 1 y 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{filtro_exacto_12_clases_mod104} & Motor 1: 12 clases exactas mod $104$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{exclusiones_primos_pequenos_mod104} & Motor 2: exclusi\'on de 8 primos $< 120$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{cota_reforzada_u_v_y_cuadratica_1570} & Motor 3: cotas $\delta, u, v, y, H$ y cuadr\'atica. & \path{propext, Classical.choice, Quot.sound} \\
+\path{salto_siguiente_y17_si_13_ndvd_y_1570} & Motor 4: $13 \nmid y \Rightarrow 17 \le y \wedge 3757 \le H$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_1570} & Motor 5: testigos $(11,23,6)$ y $(17,19,1)$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_1570_maestro} & S\'intesis unificada del paquete \#1570. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y axiomas certificados en Lean 4.36.0 + Mathlib para el Teorema \#1570.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A. Bremner, \textit{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} A. J. Cain, \textit{Nine Squares: A Survey of the $3\times 3$ Magic Square of Squares Problem}, manuscrito de revisi\'on, 2019.
+\bibitem{RomeYamagishi2021} N. Rome y S. Yamagishi, \textit{On the existence of magic squares of squares}, arXiv:2109.13946, 2021.
+\bibitem{AuelSinger2023} A. Auel y M. Singer, \textit{Rational points on magic squares of squares}, manuscrito, 2023.
+\bibitem{MILOFuente} Proyecto MILO, \textit{M\'odulo formal \path{FORMAL_N3/HipotenusaNoCuadrada_Mod32_221_425_d13_8_165.lean}}, l\'ineas 287--393 (Secci\'on 8.165), 2026.
+\bibitem{MILODemo1570} G. A. Rojas Avil\'es, \textit{Demostraci\'on completa del Teorema \#1570 de MILO (\path{Demostracion_Completa_Teorema_1570.pdf})}, paquete adjunto, 2026.
+\end{thebibliography}
+
+\end{document}

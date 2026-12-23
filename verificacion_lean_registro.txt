@@ -1,0 +1,26 @@
+﻿=== VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #1570 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-22 13:30:40
+MODULO_1: Teorema1570SaltoY13Mod104.lean
+F:\DEMOSTRACION\LOGROS_MATEMATICOS\85_Teorema_1570_Salto_Y13_Mod104\Teorema1570SaltoY13Mod104.lean:383:98: warning: Unused tactic linter: there are no goals left for `try omega`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+F:\DEMOSTRACION\LOGROS_MATEMATICOS\85_Teorema_1570_Salto_Y13_Mod104\Teorema1570SaltoY13Mod104.lean:384:98: warning: Unused tactic linter: there are no goals left for `try omega`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CuadradosMagicos3x3.Nivel3.Seccion8_165.salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+
+MODULO_2: Teorema1570SaltoY13Mod104Verificado.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_165.salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1570.filtro_exacto_12_clases_mod104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1570.exclusiones_primos_pequenos_mod104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1570.cota_reforzada_u_v_y_cuadratica_1570' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1570.salto_siguiente_y17_si_13_ndvd_y_1570' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1570.necesidad_hipotesis_y_testigos_1570' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1570.teorema_1570_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

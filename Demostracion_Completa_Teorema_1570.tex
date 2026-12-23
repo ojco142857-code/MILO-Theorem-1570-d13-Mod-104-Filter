@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa y Autocontenida del Teorema \#1570 de MILO}\\[0.5em]
+{\large Salto $y \ge 13$, Cota $H \ge 2197$ y Filtro Exacto M\'odulo $104$ en $d = 13$}\\[0.5em]
+{\small \path{salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165}}\\[0.7em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla paso a paso, sin omisiones, la demostraci\'on completa del Teorema \#1570 del \'Indice Maestro de MILO (Secci\'on 8.165) y de sus cinco motores estructurales. El problema de fondo es la existencia de un cuadrado m\'agico $3\times 3$ estrictamente positivo de nueve cuadrados perfectos distintos ($+z_i^2 > 0$, $z_i \in \mathbb{Z}_{>0}$, primitivos, con las ocho sumas m\'agicas iguales a $3E^2$). Con $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) cerrados incondicionalmente, la Secci\'on 8.165 analiza la hipotenusa no cuadrada $H = (u+\delta)^2 + \delta^2 = d y^2$ sobre soporte compuesto impar $D = uv$ en $c = 2$ ($v = u + 2\delta < 2u$, $2 \mid \delta$). Para $d = 13$, el Teorema \#1570 establece tanto el salto arquimediano $y \ge 13, H \ge 2197$ bajo $3 \mid \delta$ como el filtro exacto por reciprocidad cuadr\'atica m\'odulo $104 = 8 \cdot 13$.
+
+\medskip\noindent\textbf{Enunciado completo del Teorema \#1570.}
+\textit{Se verifican simult\'aneamente las dos afirmaciones:}
+\begin{enumerate}
+\item \textit{Si $u, v, \delta, H, y \in \mathbb{N}$ cumplen $u > 0$, $\delta > 0$, $u \equiv 1 \pmod 2$, $2 \mid \delta$, $3 \mid \delta$, $v = u + 2\delta < 2u$, $H = (u + \delta)^2 + \delta^2 = 13y^2$, y todo primo $\ell \mid y$ satisface $\ell \equiv 1 \pmod 4$, entonces $13 \le y$ y $2197 \le H$.}
+\item \textit{Si $q$ es primo con $q \equiv 1 \pmod 4$, $q \neq 13$ y $\left(\frac{26}{q}\right) = 1$, entonces $q \equiv 1 \pmod 8 \Rightarrow q \bmod 13 \in \{1, 3, 4, 9, 10, 12\}$ y $q \equiv 5 \pmod 8 \Rightarrow q \bmod 13 \in \{2, 5, 6, 7, 8, 11\}$.}
+\end{enumerate}
+
+\medskip\noindent\textbf{Motores estructurales desarrollados en esta demostraci\'on:}
+\begin{itemize}
+\item \textbf{Motor 1 (\path{filtro_exacto_12_clases_mod104}):} clasificaci\'on exacta en $12$ de las $24$ clases $\equiv 1 \pmod 4$ coprimas con $104$.
+\item \textbf{Motor 2 (\path{exclusiones_primos_pequenos_mod104}):} exclusi\'on formal de los ocho primos $29, 41, 53, 61, 73, 89, 97, 101$.
+\item \textbf{Motor 3 (\path{cota_reforzada_u_v_y_cuadratica_1570}):} refuerzo simult\'aneo $6 \le \delta$, $13 \le u$, $25 \le v$ y $10\delta^2 + 6\delta + 1 \le 13y^2$.
+\item \textbf{Motor 4 (\path{salto_siguiente_y17_si_13_ndvd_y_1570}):} salto $17 \le y \wedge 3757 \le H$ cuando $13 \nmid y$.
+\item \textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_1570}):} testigos exactos en $H = 325 = 13\cdot 5^2$ para la necesidad de $v < 2u$ y de $2 \mid \delta \wedge 3 \mid \delta$.
+\end{itemize}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema \#1570 cierra incondicionalmente $y \in \{1, 5\}$ en $d = 13$ bajo $3 \mid \delta$ (forzando $y \ge 13, H \ge 2197$) y elimina exactamente la mitad de las clases primas m\'odulo $104$ para $q \mid D$ ($q \neq 13$). No cierra por s\'i solo la totalidad de $N_3$ ni resuelve el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Cota cuadr\'atica en $\delta$ y salto $y \ge 13, H \ge 2197$ (Parte 1 y Motor 3)}
+
+Supongamos que $(u, v, \delta, H, y) \in \mathbb{N}^5$ satisface todas las hip\'otesis de la Parte 1.
+\begin{enumerate}
+\item \textbf{M\'inimo de $\delta$:} como $\delta > 0$, $2 \mid \delta$ y $3 \mid \delta$, necesariamente $6 \mid \delta$, luego $\delta \ge 6$.
+\item \textbf{Cotas de $u$ y $v$:} de $v = u + 2\delta < 2u$ se sigue $2\delta < u$, es decir, $u \ge 2\delta + 1$. Como $\delta \ge 6$, obtenemos $u \ge 13$ y $v = u + 2\delta \ge 13 + 12 = 25$.
+\item \textbf{Cota cuadr\'atica exacta sobre $H$:} sumando $\delta$ a $u \ge 2\delta + 1$ resulta $u + \delta \ge 3\delta + 1$. Elevando al cuadrado y sumando $\delta^2$:
+\[
+H = (u + \delta)^2 + \delta^2 \ge (3\delta + 1)^2 + \delta^2 = 10\delta^2 + 6\delta + 1.
+\]
+Como $\delta \ge 6$, tenemos $\delta^2 \ge 36$, por lo que
+\[
+13y^2 = H \ge 10 \cdot 36 + 6 \cdot 6 + 1 = 360 + 36 + 1 = 397.
+\]
+\item \textbf{Exclusi\'on de $y < 13$:} como $H \ge 397 > 0$ y $H = 13y^2$, es $y \neq 0$; tampoco puede ser $y = 1$ pues $13 \cdot 1^2 = 13 < 397$. Todo $y \in \{2, \dots, 16\}$ cuyos factores primos son todos $\equiv 1 \pmod 4$ pertenece a $\{5, 13\}$ (los enteros $2, 4, 6, 8, 10, 12, 14, 16$ son divisibles por $2$; $3, 9, 15$ por $3$; $7$ por $7$; y $11$ por $11$). Descartando $y = 5$ porque $13 \cdot 5^2 = 325 < 397$, queda forzosamente $y \ge 13$ y por tanto $H = 13y^2 \ge 13 \cdot 169 = 2197$.
+\end{enumerate}
+
+\section{Paso 2: Origen diof\'antico y reciprocidad cuadr\'atica sobre $\left(\frac{26}{q}\right) = 1$ (Parte 2)}
+
+Antes de evaluar el s\'imbolo de Legendre, conviene recordar el origen algebraico exacto de la condici\'on $\left(\frac{26}{q}\right) = 1$ en la Secci\'on 8.165. Como $v = u + 2\delta$ y $H = (u + \delta)^2 + \delta^2$, la identidad de paralelogramo entrega
+\[
+u^2 + v^2 = u^2 + (u + 2\delta)^2 = 2u^2 + 4u\delta + 4\delta^2 = 2\bigl((u+\delta)^2 + \delta^2\bigr) = 2H.
+\]
+Sustituyendo $H = 13y^2$ se obtiene la ecuaci\'on diof\'antica acoplada
+\[
+u^2 + v^2 = 26 y^2.
+\]
+Si $q$ es cualquier divisor primo del soporte compuesto impar $D = uv$ (con $q \neq 13$ y $\gcd(u, v) = 1$), entonces $q$ divide exactamente a uno de los factores $u$ o $v$, y no divide al otro ni a $y$. Reduciendo $u^2 + v^2 = 26 y^2$ m\'odulo $q$:
+\begin{itemize}
+\item si $q \mid u$, entonces $v^2 \equiv 26 y^2 \pmod q$, luego $26 \equiv (v y^{-1})^2 \pmod q$;
+\item si $q \mid v$, entonces $u^2 \equiv 26 y^2 \pmod q$, luego $26 \equiv (u y^{-1})^2 \pmod q$.
+\end{itemize}
+En ambos casos, $26$ es forzosamente un residuo cuadr\'atico no nulo m\'odulo $q$, esto es, $\left(\frac{26}{q}\right) = +1$.
+
+Sea ahora $q$ un primo con $q \equiv 1 \pmod 4$, $q \neq 13$ y $\left(\frac{26}{q}\right) = 1$.
+\begin{enumerate}
+\item \textbf{Multiplicatividad:} como $26 = 2 \cdot 13$, se tiene $\left(\frac{2}{q}\right)\left(\frac{13}{q}\right) = \left(\frac{26}{q}\right) = 1$.
+\item \textbf{Ley de reciprocidad cuadr\'atica:} como $q \neq 2$, $13 \neq 2$, $q \neq 13$ y $\lfloor 13/2 \rfloor = 6$ es par, el exponente $\lfloor q/2 \rfloor \cdot \lfloor 13/2 \rfloor$ es par, de modo que
+\[
+\left(\frac{13}{q}\right) = (-1)^{\lfloor q/2 \rfloor \cdot 6} \left(\frac{q}{13}\right) = \left(\frac{q}{13}\right).
+\]
+\item \textbf{Identidad $\left(\frac{q}{13}\right) = \left(\frac{2}{q}\right)$:} como $q$ es impar, $\left(\frac{2}{q}\right)^2 = \left(\frac{4}{q}\right) = 1$. Multiplicando $\left(\frac{2}{q}\right)\left(\frac{13}{q}\right) = 1$ por $\left(\frac{2}{q}\right)$ resulta $\left(\frac{q}{13}\right) = \left(\frac{13}{q}\right) = \left(\frac{2}{q}\right)$.
+\item \textbf{Evaluaci\'on exacta en $\mathbb{Z}/13\mathbb{Z}$:} los cuadrados no nulos m\'odulo $13$ son $1^2 \equiv 1$, $2^2 \equiv 4$, $3^2 \equiv 9$, $4^2 \equiv 3$, $5^2 \equiv 12$, $6^2 \equiv 10$, es decir $Q_{13} = \{1, 3, 4, 9, 10, 12\}$, mientras que los no residuos son $N_{13} = \{2, 5, 6, 7, 8, 11\}$. En el m\'odulo Lean \path{Teorema1570SaltoY13Mod104.lean} (l\'ineas 367--384), esta evaluaci\'on se certifica caso por caso sobre los trece restos $r \in \{0, \dots, 12\}$:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{$r \bmod 13$} & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ \\
+\hline
+\textbf{$(r/13)$} & $0$ & $+1$ & $-1$ & $+1$ & $+1$ & $-1$ & $-1$ & $-1$ & $-1$ & $+1$ & $+1$ & $-1$ & $+1$ \\
+\hline
+\textbf{Ra\'iz $\pm x$} & $0$ & $\pm 1$ & --- & $\pm 4$ & $\pm 2$ & --- & --- & --- & --- & $\pm 3$ & $\pm 6$ & --- & $\pm 5$ \\
+\hline
+\end{tabular}
+\tablacaption{Tabla completa del s\'imbolo de Legendre $(r/13)$ y ra\'ices cuadradas en $\mathbb{Z}/13\mathbb{Z}$.}
+\end{center}
+\item \textbf{Segunda ley suplementaria:} si $q \equiv 1 \pmod 8$, entonces $\left(\frac{2}{q}\right) = +1$, luego $\left(\frac{q \bmod 13}{13}\right) = +1$ y $q \bmod 13 \in Q_{13}$. Si $q \equiv 5 \pmod 8$, entonces $\left(\frac{2}{q}\right) = -1$, luego $\left(\frac{q \bmod 13}{13}\right) = -1$ y $q \bmod 13 \in N_{13}$.
+\end{enumerate}
+
+\section{Paso 3: Filtro m\'odulo $104$ y exclusi\'on de ocho primos $< 120$ (Motores 1 y 2)}
+
+Resolviendo las $12$ parejas $(q \bmod 8, q \bmod 13)$ mediante el teorema chino del resto m\'odulo $104 = 8 \cdot 13$, se obtienen exactamente las $12$ clases certificadas por \path{filtro_exacto_12_clases_mod104}:
+\begin{align*}
+q \equiv 1 \pmod 8,\ q \bmod 13 \in Q_{13} &\iff q \bmod 104 \in \{1, 9, 17, 25, 49, 81\}, \\
+q \equiv 5 \pmod 8,\ q \bmod 13 \in N_{13} &\iff q \bmod 104 \in \{5, 21, 37, 45, 85, 93\}.
+\end{align*}
+La Tabla 1 recoge la correspondencia biyectiva exacta del teorema chino del resto para las $12$ clases supervivientes m\'odulo $104$ (de un total de $24$ clases $\equiv 1 \pmod 4$ coprimas con $104$, lo que certifica una reducci\'on exacta del $50\%$):
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c||c|c|c|}
+\hline
+\textbf{$q \bmod 8 = 1$} & \textbf{$q \bmod 13 \in Q_{13}$} & \textbf{$q \bmod 104$} & \textbf{$q \bmod 8 = 5$} & \textbf{$q \bmod 13 \in N_{13}$} & \textbf{$q \bmod 104$} \\
+\hline
+$1$ & $1 \equiv 1^2$ & $1$ & $5$ & $5$ & $5$ \\
+$1$ & $9 \equiv 3^2$ & $9$ & $5$ & $8$ & $21$ \\
+$1$ & $4 \equiv 2^2$ & $17$ & $5$ & $11$ & $37$ \\
+$1$ & $12 \equiv 5^2$ & $25$ & $5$ & $6$ & $45$ \\
+$1$ & $10 \equiv 6^2$ & $49$ & $5$ & $7$ & $85$ \\
+$1$ & $3 \equiv 4^2$ & $81$ & $5$ & $2$ & $93$ \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia exacta del teorema chino del resto para las $12$ clases admitidas m\'odulo $104$.}
+\end{center}
+La Tabla 2 muestra la acci\'on completa de este filtro sobre todos los primos $q \equiv 1 \pmod 4$, $q \neq 13$, $q < 120$ (verificado tambi\'en hasta $q < 1000$ en SymPy):
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+\textbf{Primo $q$} & \textbf{$q \bmod 8$} & \textbf{$q \bmod 13$} & \textbf{$q \bmod 104$} & \textbf{$(26/q)$} & \textbf{Estado en Motor 2} \\
+\hline
+$5$ & $5$ & $5 \in N_{13}$ & $5$ & $+1$ & Admitido \\
+$17$ & $1$ & $4 \in Q_{13}$ & $17$ & $+1$ & Admitido \\
+$29$ & $5$ & $3 \in Q_{13}$ & $29$ & $-1$ & \textbf{Excluido} \\
+$37$ & $5$ & $11 \in N_{13}$ & $37$ & $+1$ & Admitido \\
+$41$ & $1$ & $2 \in N_{13}$ & $41$ & $-1$ & \textbf{Excluido} \\
+$53$ & $5$ & $1 \in Q_{13}$ & $53$ & $-1$ & \textbf{Excluido} \\
+$61$ & $5$ & $9 \in Q_{13}$ & $61$ & $-1$ & \textbf{Excluido} \\
+$73$ & $1$ & $8 \in N_{13}$ & $73$ & $-1$ & \textbf{Excluido} \\
+$89$ & $1$ & $11 \in N_{13}$ & $89$ & $-1$ & \textbf{Excluido} \\
+$97$ & $1$ & $6 \in N_{13}$ & $97$ & $-1$ & \textbf{Excluido} \\
+$101$ & $5$ & $10 \in Q_{13}$ & $101$ & $-1$ & \textbf{Excluido} \\
+$109$ & $5$ & $5 \in N_{13}$ & $5$ & $+1$ & Admitido \\
+$113$ & $1$ & $9 \in Q_{13}$ & $9$ & $+1$ & Admitido \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on completa del filtro m\'odulo $104$ sobre todos los primos $q \equiv 1 \pmod 4$, $q \neq 13$, $q < 120$.}
+\end{center}
+
+\section{Paso 4: Salto $y \ge 17$ bajo $13 \nmid y$ y testigos de necesidad (Motores 4 y 5)}
+
+Si a las hip\'otesis de la Parte 1 se a\~nade $13 \nmid y$, el Motor 4 (\path{salto_siguiente_y17_si_13_ndvd_y_1570}) excluye $y = 13$; como $14$ y $16$ son divisibles por $2$ y $15$ es divisible por $3$ (contradiciendo $\ell \equiv 1 \pmod 4$ para todo primo $\ell \mid y$), resulta $y \ge 17$ y $H = 13y^2 \ge 13 \cdot 289 = 3757$.
+
+El Motor 5 (\path{necesidad_hipotesis_y_testigos_1570}) exhibe dos testigos exactos en $y = 5$, $H = 325 = 13 \cdot 5^2$:
+\begin{itemize}
+\item \textbf{Sin $v < 2u$:} $(u, v, \delta, H, y) = (11, 23, 6, 325, 5)$ satisface $u = 11$ impar, $2 \mid 6$, $3 \mid 6$, $v = 11 + 12 = 23$, $(11+6)^2 + 6^2 = 289 + 36 = 325 = 13 \cdot 5^2$, pero $v = 23 \not< 22 = 2u$ y $y = 5 < 13$.
+\item \textbf{Sin $2 \mid \delta \wedge 3 \mid \delta$:} $(u, v, \delta, H, y) = (17, 19, 1, 325, 5)$ satisface $u = 17$ impar, $v = 17 + 2 = 19 < 34 = 2u$, $(17+1)^2 + 1^2 = 324 + 1 = 325 = 13 \cdot 5^2$, pero $\delta = 1$ no es divisible por $2$ ni por $3$ y $y = 5 < 13$.
+\end{itemize}
+Resulta igualmente instructivo clasificar todas las representaciones de $H = 325 = 13 \cdot 5^2$ y del propio umbral $H = 2197 = 13^3$ como $H = (u + \delta)^2 + \delta^2$ con $u > 0$ y $\delta > 0$ (Tabla 3). Ninguna de ellas satisface simult\'aneamente $u$ impar, $2 \mid \delta$, $3 \mid \delta$ y $v < 2u$:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|p{4.6cm}|}
+\hline
+\textbf{$H = 13y^2$} & \textbf{$(u, v, \delta)$} & \textbf{$2 \mid \delta$} & \textbf{$3 \mid \delta$} & \textbf{$v < 2u$} & \textbf{Hip\'otesis que falla} \\
+\hline
+$325$ ($y=5$) & $(17, 19, 1)$ & No & No & S\'i & Falla $2 \mid \delta$ y $3 \mid \delta$ (Motor 5). \\
+$325$ ($y=5$) & $(11, 23, 6)$ & S\'i & S\'i & No & Falla $v < 2u$ ($23 \not< 22$, Motor 5). \\
+$325$ ($y=5$) & $(5, 25, 10)$ & S\'i & No & No & Fallan $3 \mid \delta$ y $v < 2u$. \\
+$2197$ ($y=13$) & $(37, 55, 9)$ & No & S\'i & S\'i & Falla $2 \mid \delta$ ($\delta = 9$ impar). \\
+$2197$ ($y=13$) & $(13, 65, 26)$ & S\'i & No & No & Fallan $3 \mid \delta$ y $v < 2u$. \\
+\hline
+\end{tabular}
+\tablacaption{Todas las representaciones $(u+\delta)^2 + \delta^2$ con $u, \delta > 0$ para $H = 325$ y $H = 2197$.}
+\end{center}
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete consta de dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema1570SaltoY13Mod104.lean}: extracto fiel y autocontenido de \path{FORMAL_N3/HipotenusaNoCuadrada_Mod32_221_425_d13_8_165.lean} (l\'ineas 1--395), con \path{EXIT_CODE_1 = 0}.
+\item \path{Teorema1570SaltoY13Mod104Verificado.lean}: importa el extracto y certifica los Motores 1--5 y \path{teorema_1570_maestro}, con \path{EXIT_CODE_2 = 0}.
+\end{itemize}
+El script independiente \path{PRUEBAS/verificar_teorema_1570_sympy.py} (SymPy 1.14.0) confirm\'o \path{ALL_OK} para la identidad cuadr\'atica, las $12$ clases m\'odulo $104$, todos los primos $q < 1000$ y los dos testigos en $H = 325$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165} & Teorema \#1570 oficial (Pasos 1--2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{filtro_exacto_12_clases_mod104} & Motor 1: 12 clases mod $104$ (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{exclusiones_primos_pequenos_mod104} & Motor 2: 8 primos excluidos (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{cota_reforzada_u_v_y_cuadratica_1570} & Motor 3: cotas simult\'aneas (Paso 1). & \path{propext, Classical.choice, Quot.sound} \\
+\path{salto_siguiente_y17_si_13_ndvd_y_1570} & Motor 4: $17 \le y \wedge 3757 \le H$ (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_1570} & Motor 5: testigos en $H = 325$ (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_1570_maestro} & S\'intesis unificada del paquete (Pasos 1--4). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\medskip\noindent\textbf{Cierre de alcance honesto.} Todas las declaraciones compiladas exhiben \path{0 sorry}, \path{0 sorryAx}, ausencia de \path{native_decide} y dependencia exclusiva de axiomas est\'andar de Lean 4. El Teorema \#1570 cierra incondicionalmente $y \in \{1, 5\}$ en $d = 13$ bajo $3 \mid \delta$ y elimina la mitad de las clases primas m\'odulo $104$ para $q \mid D$; el cierre global de $N_3$ y del problema $9/9$ con $\omega(E) \ge 4$ permanecen abiertos en MILO.
+
+\end{document}

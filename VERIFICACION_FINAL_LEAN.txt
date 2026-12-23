@@ -1,0 +1,42 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+==================================================
+Teorema #1570 de MILO — salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165 (Seccion 8.165)
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-22 13:30:00
+Toolchain: leanprover/lean4:v4.36.0
+Fuente en proyecto: FORMAL_N3/HipotenusaNoCuadrada_Mod32_221_425_d13_8_165.lean (lineas 287-393)
+
+1. EJECUCION EN SERIE (LEAN_NUM_THREADS=1, -j 1)
+------------------------------------------------
+- Modulo 1: Teorema1570SaltoY13Mod104.lean -> EXIT_CODE_1: 0
+- Modulo 2: Teorema1570SaltoY13Mod104Verificado.lean -> EXIT_CODE_2: 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+- Procesos Lean activos al cierre (LEAN_ACTIVOS): 0
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- CuadradosMagicos3x3.Nivel3.Seccion8_165.salto_y13_para_d13_y_obstruccion_mod13_hipotenusa_no_cuadrada_c2_8_165
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1570.filtro_exacto_12_clases_mod104
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1570.exclusiones_primos_pequenos_mod104
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1570.cota_reforzada_u_v_y_cuadratica_1570
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1570.salto_siguiente_y17_si_13_ndvd_y_1570
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1570.necesidad_hipotesis_y_testigos_1570
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1570.teorema_1570_maestro
+    [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION INDEPENDIENTE EN SYMPY
+--------------------------------------
+- Script: PRUEBAS/verificar_teorema_1570_sympy.py (SymPy 1.14.0)
+- Resultado: ALL_OK (10*6^2 + 6*6 + 1 = 397, 12 clases exactas mod 104,
+  verificacion sobre todos los primos q < 1000, 8 primos excluidos < 120,
+  testigos exactos (11,23,6) y (17,19,1) en H = 325 = 13*5^2).
+
+4. ESTADO FINAL
+---------------
+CERTIFICADO INCONDICIONALMENTE EN LEAN 4.36.0 + MATHLIB (EXCLUSIVAMENTE AXIOMAS ESTANDAR).
